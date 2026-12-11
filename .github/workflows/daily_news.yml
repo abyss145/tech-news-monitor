@@ -1,0 +1,66 @@
+name: 특허 뉴스 일일 동향
+
+"on":
+  schedule:
+    # UTC 23:00은 다음 날 한국시간 오전 8시입니다.
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: "실제 이메일 발송 (선택하지 않으면 미리보기)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  daily-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: 소스 가져오기
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Python 3.11 설정
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: 필요 라이브러리 설치
+        run: python -m pip install -r requirements.txt
+
+      - name: 뉴스 수집
+        run: python collect_news.py
+
+      - name: 동향 분석
+        run: python analyze_news.py
+
+      - name: 이메일 미리보기
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.send_email }}
+        run: python send_email.py --dry-run
+
+      - name: Gmail 발송
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email) }}
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+        shell: python
+        run: |
+          import os
+          import subprocess
+          import sys
+
+          required = ("GMAIL_ADDRESS", "GMAIL_APP_PASSWORD", "EMAIL_RECIPIENT")
+          missing = [name for name in required if not os.getenv(name, "").strip()]
+          if missing:
+              print("오류: GitHub Secrets에 설정해야 할 항목: " + ", ".join(missing), file=sys.stderr)
+              sys.exit(1)
+
+          result = subprocess.run([sys.executable, "send_email.py"], stdin=subprocess.DEVNULL)
+          sys.exit(result.returncode)

@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+data/news.csv
+data/sample_result.csv
+data/report.txt
+data/sample_report.txt
+data/.news-*.tmp
+
+# 로컬 계정 정보와 비밀 파일
+.env
+.env.*
+secrets/
+credentials.json
+secrets.json
+secrets.toml
+password.txt
+passwords.txt
+gmail_app_password.txt
+*.pem
+*.key
+*.p12
+*.pfx

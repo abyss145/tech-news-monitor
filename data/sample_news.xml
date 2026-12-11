@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>특허 뉴스 수집 실습용 가상 RSS</title>
+    <link>https://example.com/</link>
+    <description>실제 기사가 아닌 테스트 데이터입니다.</description>
+    <item>
+      <title>가상 뉴스 A - 특허법 개정안 논의</title>
+      <pubDate>Thu, 09 Jan 2025 16:30:00 GMT</pubDate>
+      <source>가상 특허신문</source>
+      <link>https://example.com/patent/a</link>
+      <keyword>특허법</keyword>
+      <keyword>특허출원</keyword>
+    </item>
+    <item>
+      <title>가상 뉴스 A - 특허법 개정안 논의</title>
+      <pubDate>Thu, 09 Jan 2025 16:30:00 GMT</pubDate>
+      <source>가상 특허신문</source>
+      <link>https://example.com/patent/a</link>
+      <keyword>특허법</keyword>
+    </item>
+    <item>
+      <title>가상 뉴스 B - 특허침해 관련 판결 공개</title>
+      <pubDate>Wed, 08 Jan 2025 01:00:00 GMT</pubDate>
+      <source>가상 법률신문</source>
+      <link>https://example.com/patent/b</link>
+      <keyword>특허판례</keyword>
+      <keyword>특허침해</keyword>
+    </item>
+    <item>
+      <title>가상 뉴스 C - 7일 전 경계에 발행된 특허권 기사</title>
+      <pubDate>Fri, 03 Jan 2025 03:00:00 GMT</pubDate>
+      <source>가상 지식재산일보</source>
+      <link>https://example.com/patent/c</link>
+      <keyword>특허권</keyword>
+    </item>
+    <item>
+      <title>가상 뉴스 D - 7일보다 오래된 특허분쟁 기사</title>
+      <pubDate>Fri, 03 Jan 2025 02:59:59 GMT</pubDate>
+      <source>가상 지식재산일보</source>
+      <link>https://example.com/patent/d</link>
+      <keyword>특허분쟁</keyword>
+    </item>
+  </channel>
+</rss>
